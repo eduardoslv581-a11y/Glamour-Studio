@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agende Glamour Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="h-full bg-black text-white">
+<div class="p-6 max-w-xl mx-auto">
+
+<h1 class="text-2xl mb-6">Agendamento</h1>
+
+<!-- Serviço -->
+<select id="service" class="w-full p-3 mb-4 text-black">
+<option value="">Selecione um serviço</option>
+<option value="Maquiagem Social">Maquiagem Social</option>
+<option value="Noivas">Noivas & Debutantes</option>
+<option value="Sobrancelha">Design de Sobrancelhas</option>
+</select>
+
+<!-- Data -->
+<input type="date" id="date" class="w-full p-3 mb-4 text-black" />
+
+<!-- Horário -->
+<select id="time" class="w-full p-3 mb-4 text-black">
+<option value="">Selecione horário</option>
+<option>09:00</option>
+<option>10:30</option>
+<option>14:00</option>
+<option>15:30</option>
+<option>17:00</option>
+<option>18:30</option>
+</select>
+
+<!-- Nome -->
+<input type="text" id="name" placeholder="Seu nome" class="w-full p-3 mb-4 text-black" />
+
+<!-- WhatsApp -->
+<input type="tel" id="phone" placeholder="Seu WhatsApp" class="w-full p-3 mb-4 text-black" />
+
+<button onclick="enviarWhatsApp()" class="w-full bg-yellow-600 p-4 rounded">
+Confirmar Agendamento
+</button>
+
+</div>
+
+<script>
+// DATA DINÂMICA
+const hoje = new Date().toISOString().split('T')[0];
+document.getElementById('date').min = hoje;
+
+function enviarWhatsApp() {
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+
+  if (!service || !date || !time || !name || !phone) {
+    alert("Preencha todos os campos");
+    return;
+  }
+
+  const numero = "5514998684103"; // TROCAR
+
+  const mensagem = `✨ *Novo Agendamento* ✨\n\n👤 *Nome:* ${name}\n📱 *Contato:* ${phone}\n\n💄 *Serviço:* ${service}\n📅 *Data:* ${date}\n⏰ *Horário:* ${time}\n\nAguardo confirmação 😊`;
+
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
